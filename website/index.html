@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Zero for Android | TalkToAI</title>
+  <meta name="description" content="Download Agent Zero 1.5 for Android. Run OpenZero on your phone, chat offline after setup, and keep a personal knowledge library.">
+  <link rel="canonical" href="https://android.talktoai.org/">
+  <meta name="theme-color" content="#0c1020">
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #0c1020;
+      color: #f2f5ff;
+      font: 100%/1.6 system-ui, sans-serif;
+      --accent: #87efd1;
+      --muted: #bcc8dc;
+      --line: #303b53;
+      --panel: #131b2e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(70rem, 100% - 2rem); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap, footer .wrap {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .75rem 1.5rem; padding-block: .9rem;
+    }
+    .brand { color: inherit; font-weight: 800; text-decoration: none; letter-spacing: .11em; }
+    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .hero {
+      background: radial-gradient(ellipse at 79% 41%, #27204b 0, transparent 47%),
+                  radial-gradient(ellipse at 15% 80%, #103334 0, transparent 50%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero .wrap {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center;
+      gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+    h1, h2, h3 { line-height: 1.12; margin: 0 0 .7em; }
+    h1 { max-width: 12ch; font-size: clamp(2.7rem, 7vw, 5.65rem); letter-spacing: -.064em; margin-bottom: .28em; }
+    h2 { font-size: clamp(1.75rem, 3.4vw, 2.65rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.13rem; }
+    p { margin: 0 0 1em; }
+    p:last-child { margin-bottom: 0; }
+    .label { color: var(--accent); font-weight: 700; }
+    .lead { max-width: 40ch; color: var(--muted); font-size: clamp(1.12rem, 2.3vw, 1.35rem); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; margin-block: 1.45rem .75rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+      padding: .6rem 1.1rem; border-radius: .55rem; background: var(--accent); color: #09231a;
+      font-weight: 780; text-decoration: none;
+    }
+    .button:hover { background: #b7f6e4; }
+    .muted, figcaption, footer { color: var(--muted); }
+    figure { width: min(100%, 17rem); margin: 0 auto; text-align: center; }
+    figure img {
+      display: block; width: 100%; height: auto; border: 1px solid #566187; border-radius: 1.05rem;
+      box-shadow: 0 16px 50px #050817a1;
+    }
+    figcaption { margin-top: .8rem; font-size: .9rem; }
+    .content { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.2rem; padding-block: clamp(2rem, 5vw, 4rem); }
+    .panel { border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--panel); }
+    .panel p, .panel li { color: var(--muted); }
+    ol { padding-left: 1.5rem; margin-block: 1rem; }
+    li + li { margin-top: .65rem; }
+    li strong { color: #f2f5ff; }
+    details { border-top: 1px solid var(--line); }
+    summary { padding-block: .75rem; color: var(--accent); cursor: pointer; font-weight: 600; }
+    details p { margin-bottom: 1rem; }
+    code { overflow-wrap: anywhere; user-select: all; }
+    .features { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    footer { border-top: 1px solid var(--line); }
+    .skip { position: absolute; top: 1rem; left: 1rem; transform: translateY(-250%); }
+    .skip:focus { transform: none; z-index: 2; }
+    @media (max-width: 45rem) {
+      .hero .wrap, .content, .features { grid-template-columns: minmax(0, 1fr); }
+      figure { width: min(100%, 13rem); }
+    }
+  </style>
+</head>
+<body>
+  <a class="button skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="https://talktoai.org/">TalkToAI</a>
+      <nav aria-label="Android links">
+        <a href="#setup">Setup</a>
+        <a href="#play-testing">Play testing</a>
+        <a href="https://github.com/ResearchForumOnline/talktoai-code-android">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <div>
+          <p class="label">Free assistant for Android</p>
+          <h1 id="title">Agent Zero for Android</h1>
+          <p class="lead">Run OpenZero on your phone. After a one-time model download, chat offline without a TalkToAI account.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.5-android/Agent-Zero-Android-1.5.apk">Download Agent Zero 1.5 APK</a>
+            <a href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.5-android">Release notes</a>
+          </div>
+          <p class="muted">Signed APK · 216 MB · 64-bit Android 7 or newer</p>
+        </div>
+        <figure>
+          <img src="agent-zero-chat.png" width="1080" height="1920" alt="Agent Zero chat showing the offline OpenZero Qwen3 1.7B model and a sample reply">
+          <figcaption>Agent Zero 1.5 running on-device</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap content">
+      <section class="panel" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Set up offline chat</h2>
+        <ol>
+          <li><strong>Install the APK.</strong> The download above updates the signed direct-download edition.</li>
+          <li><strong>Open Models.</strong> Download or import OpenZero Qwen3 1.7B Q4_K_M. Allow about 1.1 GB for the model.</li>
+          <li><strong>Start a chat.</strong> The chat header shows when you’re using the model on your phone.</li>
+        </ol>
+        <details>
+          <summary>Verify the APK checksum</summary>
+          <p>SHA-256 <code>ab123b4661a54d14f315a7782305483e101c387b24f252391025b022f80b44c6</code></p>
+        </details>
+        <details>
+          <summary>Using an optional cloud provider</summary>
+          <p>You can bring your own OpenRouter, OpenAI or Google Gemini key. Your selected provider receives cloud prompts, attached excerpts and recent turns from that provider. See the <a href="https://talktoai-reports.seotraining1.workers.dev/privacy">privacy policy</a>.</p>
+        </details>
+      </section>
+      <section class="panel" id="play-testing" aria-labelledby="play-title">
+        <h2 id="play-title">Google Play closed testing</h2>
+        <p><strong>Submitted for review on 1 December 2026.</strong> The Alpha test is invite-only. The APK above is available now.</p>
+        <p>To volunteer, send the email address you use for Google Play. Once the test opens, invited testers can use the opt-in link and try model setup and offline chat.</p>
+        <p><a class="button" href="mailto:shaf@talktoai.org?subject=Agent%20Zero%20Android%20closed%20test&amp;body=I%20would%20like%20to%20volunteer%20for%20the%20Agent%20Zero%20Android%20closed%20test.%0D%0A%0D%0AMy%20Google%20Play%20account%20email%3A%20">Email to volunteer</a></p>
+        <p>TalkToAI uses your address to manage access and contact you about the test. Reply to withdraw or request removal.</p>
+      </section>
+      <section class="panel features" aria-label="What Agent Zero can do">
+        <div>
+          <h3>Personal library</h3>
+          <p>Save editable memories and add text or Markdown files for local reference.</p>
+        </div>
+        <div>
+          <h3>Encrypted backups</h3>
+          <p>Move chats, library and settings with a passphrase-encrypted backup on Android 8 or newer.</p>
+        </div>
+        <div>
+          <h3>Reviewed shortcuts</h3>
+          <p>Review website and Android settings shortcuts before opening them.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>TalkToAI</span>
+      <nav aria-label="Support links">
+        <a href="https://talktoai.org/talktoai-code/">Desktop app</a>
+        <a href="https://talktoai.org/support/">Support</a>
+        <a href="https://talktoai-reports.seotraining1.workers.dev/privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
