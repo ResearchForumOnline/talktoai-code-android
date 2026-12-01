@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="440" viewBox="0 0 1400 440" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Zero for Android</title>
+  <desc id="desc">Local AI, useful memory, your control.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1730"/><stop offset="1" stop-color="#102d43"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#51e7c8"/><stop offset="1" stop-color="#76a9ff"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="34"/></filter>
+  </defs>
+  <rect width="1400" height="440" rx="32" fill="url(#bg)"/>
+  <circle cx="1120" cy="80" r="150" fill="#47d8c6" opacity=".16" filter="url(#soft)"/>
+  <circle cx="1330" cy="350" r="145" fill="#688dff" opacity=".19" filter="url(#soft)"/>
+  <g fill="none" stroke="url(#glow)" stroke-width="2" opacity=".52">
+    <path d="M880 103h98l34 34h115m-191 58h148l35-35h84m-253 111h105l29 29h153m-286 51h96l34-34h143"/>
+    <circle cx="880" cy="103" r="5"/><circle cx="1107" cy="137" r="5"/><circle cx="1203" cy="220" r="5"/><circle cx="1008" cy="271" r="5"/><circle cx="1301" cy="329" r="5"/>
+  </g>
+  <g transform="translate(98 92)">
+    <rect width="104" height="104" rx="28" fill="#122840" stroke="#57e6cf" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M52 19 77 33v38L52 85 27 71V33z" fill="none" stroke="url(#glow)" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="52" cy="52" r="11" fill="#58e6cf"/>
+    <path d="M52 19v22m25-8-15 13m15 25-18-7M52 85V63m-25 8 15-13m-15-25 18 7" stroke="#58e6cf" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="98" y="258" fill="#f3f7ff" font-family="Segoe UI,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-2">Agent Zero</text>
+  <text x="101" y="309" fill="#71e6d1" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">FOR ANDROID</text>
+  <text x="101" y="365" fill="#c3d0e2" font-family="Segoe UI,Arial,sans-serif" font-size="23">Local AI · Useful memory · Your control</text>
+  <rect x="1040" y="345" width="244" height="42" rx="21" fill="#102943" stroke="#5cdcc7" stroke-opacity=".7"/>
+  <text x="1162" y="373" text-anchor="middle" fill="#dffcf7" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">ON-DEVICE FIRST</text>
+</svg>
