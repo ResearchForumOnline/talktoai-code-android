@@ -33,6 +33,6 @@ Cloud chat is optional. If you do not configure a provider, you can use the on-d
 
 The latest APK is **Agent Zero 1.5**, published on 29 November 2026. [Release notes](https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.5-android). SHA-256: `ab123b4661a54d14f315a7782305483e101c387b24f252391025b022f80b44c6`.
 
-This repository hosts the signed direct-download release and installation guide.
+This repository hosts the signed direct-download release and installation guide. Agent Zero 1.5 entered Google Play Alpha closed-test review on 1 December 2026.
 
 For desktop coding and project work, see [TalkToAi Code](https://talktoai.org/talktoai-code/).
