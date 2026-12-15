@@ -2,35 +2,41 @@
 
 <p align="center"><img src="assets/agent-zero-android-banner.svg" alt="Agent Zero for Android" width="100%"></p>
 
-**[Download Agent Zero 1.6 for Android](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.6-android/Agent-Zero-Android-1.6.apk)** · [Release notes](https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.6-android) · [Installation help](https://android.talktoai.org/)
+**[Get Agent Zero 1.7](https://android.talktoai.org/)** · [Release notes](https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.7-android) · [Check a saved APK](https://android.talktoai.org/#verify)
 
-Agent Zero lets you chat, save notes and search files on your phone. The starter model is included. You can use it offline without an account or API key.
+Chat offline, compare two answers and find the exact lines in your notes that support a claim. You can get started without an account or API key.
 
-## Get started
+## Install on Android 7 or later
 
-1. Install the signed APK on a 64-bit Android 7 or newer device (ARM64 or x86-64). It updates the previous direct-download edition in place.
-2. Tap **Start offline**. Leave another 167 MB free for the included SmolLM model.
-3. Try “Remember that the ferry leaves at noon” and search for “ferry” in **Library**. Search also works without a model.
-4. For longer tasks, choose **Models** to download or import OpenZero Qwen3 1.7B Q4_K_M (1.1 GB). You can also import a compatible GGUF model.
+| Installer | Devices | Offline model |
+| --- | --- | --- |
+| [Small APK · 23.5 MB](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.7-android/Agent-Zero-Android-1.7-arm64.apk) | ARM64 phones | Download SmolLM separately when you choose it. The 167 MB download can resume. |
+| [Full APK · 159.6 MB](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.7-android/Agent-Zero-Android-1.7.apk) | ARM64 and x86-64 | SmolLM included. Leave an extra 167 MB free for setup. |
 
-## Keep and reuse answers
+Already installed from this site or GitHub? Open the 1.7 APK and choose **Update**. Keep the existing installation. If Android cannot install the package, check the saved file on [the download page](https://android.talktoai.org/#verify). The checker runs locally and also recognises version 1.6.
 
-- Search chats by title, message or model. Rename a conversation or request a fresh answer.
-- Copy code from a reply or export one conversation to Markdown. The exported file is readable by anyone who can access it.
-- To move your data between installations, open **Library** on Android 8 or newer and use an encrypted backup. Save your passphrase separately. Models and cloud keys need separate setup.
+## Try it
+
+1. Enter “Remember that the ferry leaves at noon.” Open **Library → Find evidence** and search for “ferry”. You'll see the source and line number, even without a model.
+2. Ask a question with a local model. Try a second reply, compare how long each took and restore the first if you prefer it.
+3. Search your saved chats by title, text or model. Copy code or export a conversation as Markdown. Anyone with the exported file can read it.
+4. For longer tasks, open **Models** and choose OpenZero Qwen3 1.7B Q4_K_M (1.1 GB), or import a compatible GGUF model.
+
+## Get future updates
+
+Open **Settings → App updates → Check for updates**. You can also turn on **Check on launch, once a day**. The direct edition checks GitHub for newer stable releases, verifies the file size, SHA-256, app identity and signing certificate, then checks the saved copy. Open the verified APK in Files and choose **Update**.
+
+The Google Play edition uses Play for updates. The editions have separate storage. To move chats and notes between them on Android 8 or newer, use an encrypted backup in **Library** and keep the passphrase safe. Set up models and cloud keys separately.
 
 ## Privacy
 
-Local chats and library searches run on the phone. If you enable a cloud provider, it receives the prompts and attached excerpts you send and recent turns from that provider and model. Saved library content stays out of cloud requests. Read the [privacy policy](https://talktoai-reports.seotraining1.workers.dev/privacy).
+Local chat and library search run on the phone. Update checks contact GitHub without sending chats, notes or API keys. If you enable a cloud provider, it receives the prompts and attached excerpts you send and recent turns from that provider and model. Saved library content stays out of cloud requests. Read the [privacy policy](https://talktoai-reports.seotraining1.workers.dev/privacy).
 
-## Verify the APK
-
-The SHA-256 checksum for `Agent-Zero-Android-1.6.apk` is
+## SHA-256
 
 ```text
-5b0dbb1b0060b38305ae7ebf310841915fef60274dcb082a805ed569a397ef1b
+76554d70fd5a985622b4745b43c9f06865a1da095087eaaa611fb020f670de3c  Agent-Zero-Android-1.7-arm64.apk
+7741016eb7a2370e74ef21ec4c88360dc22c4349f601b3e6780d69cf8b3da079  Agent-Zero-Android-1.7.apk
 ```
-
-This repository hosts the public Android download and setup guide. The direct download and Google Play editions use separate app storage.
 
 [TalkToAI support](https://talktoai.org/support/) · [Desktop app](https://talktoai.org/talktoai-code/) · QUANTUMENCRYPTION1 LTD, England and Wales, 17308890

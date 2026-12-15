@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent Zero 1.6 for Android · TalkToAI</title>
-  <meta name="description" content="Download Agent Zero for Android. Start offline with the included AI model. Search your chats, work with local notes and export conversations as Markdown.">
+  <title>Agent Zero 1.7 for Android · TalkToAI</title>
+  <meta name="description" content="Download Agent Zero for Android. Get a verified Android download, compare replies and find evidence in your local notes and files.">
   <link rel="canonical" href="https://android.talktoai.org/">
   <link rel="icon" type="image/png" href="/zero.png">
   <meta name="theme-color" content="#080b13">
@@ -12,7 +12,7 @@
   <meta property="og:description" content="A private AI assistant you can take offline. Free to download from TalkToAI.">
   <meta property="og:image" content="https://android.talktoai.org/zero.png">
   <style>
-    :root{color-scheme:dark;--ink:#f8f9ff;--text:#b2bccf;--accent:#83f5d4;--rule:#293042;--dim:#9ca9bf;background:#080b13;color:var(--ink);font:100%/1.6 "Segoe UI",system-ui,sans-serif}
+    :root{color-scheme:dark;--ink:#f8f9ff;--text:#b2bccf;--accent:#83f5d4;--rule:#293042;--dim:#9ca9bf;background:#080b13;color:var(--ink);font:100%/1.7 "Segoe UI",system-ui,sans-serif}
     *{box-sizing:border-box}
     body,h1,h2,h3,p,figure{margin:0}
     a{color:var(--accent);text-underline-offset:.25em}
@@ -44,7 +44,7 @@
     h1{font-size:clamp(4.1rem,7.6vw,6.75rem);letter-spacing:-.055em;word-spacing:.04em;margin:1.15rem 0 1.4rem}
     h1 span{color:#adb9ce;display:block;font-size:.56em;font-weight:450;letter-spacing:-.05em;margin-top:.25em}
     .lead{color:#c7d0df;max-width:27em;font-size:clamp(1.1rem,1.5vw,1.28rem);line-height:1.58}
-    .actions{gap:1.65rem;flex-wrap:wrap;margin:2rem 0 1rem}
+    .actions{gap:1.75rem;flex-wrap:wrap;margin:2rem 0 1rem}
     .action{gap:.75rem;justify-content:center;background:var(--accent);border-radius:.75rem;padding:.95rem 1.4rem;color:#062921;font-size:1.08rem;font-weight:700;transition:background-color .16s}
     .action:hover{background:#aeffe6;color:#062921}
     .spec{font-size:.84rem;gap:.5rem 1rem;flex-wrap:wrap;color:var(--dim)}
@@ -67,7 +67,7 @@
     article p,li p,details p,footer,.note{color:var(--text)}
     .details{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding-block:clamp(3rem,7vw,6rem)}
     .details section{min-width:0;scroll-margin-top:1.5rem}
-    h2{font-size:clamp(2rem,3.4vw,2.75rem);margin:0 0 1.6rem}
+    h2{font-size:clamp(2rem,3.4vw,2.75rem);margin:0 0 1.7rem}
     ol{list-style:none;margin:0;padding:0}
     li{display:grid;grid-template-columns:2.4rem 1fr;gap:.55rem;padding-block:.9rem}
     .number{padding-top:.12rem}
@@ -93,7 +93,7 @@
     @media(max-width:720px){
       .wrap{width:min(89%,540px)}
       .hero .wrap,.cols,.details{grid-template-columns:1fr}
-      .hero .wrap{padding:2.6rem 0 1.6rem;gap:1.1rem}
+      .hero .wrap{padding:2.6rem 0 1.7rem;gap:1.1rem}
       h1{font-size:clamp(3rem,13.6vw,5rem);margin:.8rem 0 1.1rem}
       header nav a:last-child{display:none}
       header .wrap{padding-block:.85rem}
@@ -108,7 +108,7 @@
       .art{width:min(83%,355px);justify-self:center}
       .legend{bottom:0}
       .cols{padding-block:.65rem}
-      .cols article,.cols article:first-child,.cols article:last-child{padding:1.45rem 0 1.65rem 2.8rem;position:relative;border:none}
+      .cols article,.cols article:first-child,.cols article:last-child{padding:1.45rem 0 1.75rem 2.8rem;position:relative;border:none}
       .cols article+article{border-top:1px solid var(--rule)}
       .cols svg{position:absolute;top:1.43rem;left:0;width:23px;height:23px}
       h3{margin-top:0}
@@ -117,7 +117,25 @@
       footer nav{gap:1.15rem}
     }
     @media(max-width:380px){.action{width:100%}.actions{justify-content:center}.brand svg{width:25px}}
+      .alt,.status{font-size:.92rem;color:var(--text);max-width:31rem;margin-top:.85rem;overflow-wrap:anywhere}
+    .alt{margin-top:1.1rem}
+    .alt a{font-weight:600;line-height:1.9}
+    .action[aria-busy=true]{opacity:.75;cursor:progress}
+    .status[data-state=error]{color:#ffc485}
+    .status[data-state=ok]{color:var(--accent)}
+    .check{border-block:1px solid var(--rule);padding-block:2.2rem}
+    .check h2{margin:0 0 .6rem;font-size:clamp(1.65rem,3.2vw,2rem)}
+    .check .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+    .check .wrap>div{min-width:0}
+    .check p{color:var(--text)}
+    .picker{font:inherit;color:var(--text);max-width:100%;font-size:.95rem}
+    .picker::file-selector-button{font:inherit;font-weight:600;border:1px solid #56708a;border-radius:.55rem;background:#101827;color:white;padding:.7rem 1.05rem;margin-right:.9rem;cursor:pointer}
+    .picker:hover::file-selector-button{border-color:var(--accent)}
+    #verify{scroll-margin-top:20px;background:#0b0f18}
+    @media(max-width:720px){.check .wrap{grid-template-columns:1fr;gap:1rem}.check{padding-block:1.65rem}.hero .wrap{padding-bottom:2.1rem}.status,.alt{font-size:.9rem}.hero .actions{gap:1rem}.spec{column-gap:.65rem}}
+    @media(max-width:390px){.brand{font-size:1rem}header nav{gap:.75rem}header .wrap{gap:.5rem}.spec{font-size:.72rem;column-gap:.45rem}}
   </style>
+  <script src="/verify.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -125,21 +143,21 @@
     <a class="brand" href="https://talktoai.org/">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#83f5d4" stroke="none"/><path d="M8 15v3m4-7v11m4-15v18m4-14v10m4-7v4" stroke="#071c1c" stroke-width="2.6"/></svg>TalkToAI
     </a>
-    <nav aria-label="Android"><a href="#setup">Set up</a><a href="#help">FAQ</a><a href="https://github.com/ResearchForumOnline/talktoai-code-android">GitHub ↗</a></nav>
+    <nav aria-label="Android"><a href="#setup">Set up</a><a href="#verify">Check APK</a><a href="https://github.com/ResearchForumOnline/talktoai-code-android">GitHub ↗</a></nav>
   </div></header>
   <main id="main">
     <section class="hero" aria-labelledby="title"><div class="wrap">
       <div class="copy">
-        <p class="eyebrow">Android release &nbsp; / &nbsp; v1.6</p>
+        <p class="eyebrow">Android release &nbsp; / &nbsp; v1.7</p>
         <h1 id="title">Agent Zero<span>for Android</span></h1>
-        <p class="lead">Chat, turn notes into checklists and find answers in your files. The included AI model runs on your phone, even in flight mode.</p>
+        <p class="lead">Chat offline, compare answers and find the exact lines in your notes that support a claim. Your library stays on your phone.</p>
         <div class="actions">
-          <a class="action" href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.6-android/Agent-Zero-Android-1.6.apk">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke-width="2.1"/></svg>Download APK
-          </a>
-          <a class="inline" href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.6-android">Release notes <span aria-hidden="true">↗</span></a>
+          <a class="action" id="get-apk" data-bytes="23548712" data-hash="76554d70fd5a985622b4745b43c9f06865a1da095087eaaa611fb020f670de3c" data-parts="Agent-Zero-Android-1.7-arm64.apk" href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.7-android/Agent-Zero-Android-1.7-arm64.apk"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke-width="2.1"/></svg>Download APK</a>
+          <a class="inline" href="#verify">Check a saved file <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="spec"><span>Free</span><span>203 MB</span><span>64-bit Android 7+</span></p>
+        <p class="spec"><span>23.5 MB</span><span>ARM64 phones</span><span>Android 7+</span></p>
+        <p id="download-status" class="status" role="status" aria-live="polite">The small installer downloads SmolLM separately when you choose it.</p>
+        <p class="alt"><a id="offline-apk" data-bytes="159611142" data-hash="7741016eb7a2370e74ef21ec4c88360dc22c4349f601b3e6780d69cf8b3da079" href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.7-android/Agent-Zero-Android-1.7.apk">Full offline APK · 159.6 MB ↗</a><br>Includes SmolLM for ARM64 and x86-64 devices.</p>
       </div>
       <figure class="art">
         <svg class="orbit" viewBox="0 0 500 500" aria-hidden="true">
@@ -153,25 +171,32 @@
       </figure>
     </div></section>
     <section class="features" aria-label="What you can do"><div class="wrap cols">
-      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6zM8.5 12l2.5 2.5 4.5-5"/></svg><h3>Start offline</h3><p>Use SmolLM straight from the app. No account or API key needed. Choose OpenZero for more detailed answers.</p></article>
-      <article><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 9h6m-6 3h4"/></svg><h3>Find the details</h3><p>Search past conversations by title or message. Look up a phrase in saved notes and imported text files, even without a model.</p></article>
-      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6m-12 4h8m-8 4h5"/></svg><h3>Keep what works</h3><p>Try a fresh reply, copy a code block or save a conversation as Markdown. Move your library with an encrypted backup.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6zM8.5 12l2.5 2.5 4.5-5"/></svg><h3>Check your sources</h3><p>Ask a question in Find evidence. See excerpts with file names and line numbers, plus a warning when figures differ. No model is required.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 9h6m-6 3h4"/></svg><h3>Compare replies</h3><p>Try a second answer without losing the first. Compare response times, restore the earlier reply or export your chosen conversation as Markdown.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6m-12 4h8m-8 4h5"/></svg><h3>Stay up to date</h3><p>Check GitHub from Settings or opt into daily checks on launch. Agent Zero verifies the update and its saved copy before you install it.</p></article>
+    </div></section>
+    <section class="check" id="verify"><div class="wrap">
+      <div><h2>Check a downloaded APK</h2><p>Choose your 1.6 or 1.7 file to compare it with the official release. The check runs on your device. Your file stays there.</p></div>
+      <div><input class="picker" type="file" id="local-file" aria-label="Choose an Android APK to check" aria-describedby="local-result">
+      <p id="local-result" class="status" role="status" aria-live="polite">Even a file with the expected size can be damaged.</p>
+      <noscript>Enable JavaScript for local checks or compare the SHA-256 value below.</noscript></div>
     </div></section>
     <div class="wrap details">
       <section id="setup">
         <h2>Your first chat</h2>
         <ol>
-          <li><span class="number">01</span><p><strong>Install the signed APK.</strong> Open the download on a 64-bit Android phone and follow the installer. This file updates the direct-download edition.</p></li>
-          <li><span class="number">02</span><p><strong>Tap Start offline.</strong> Allow 167 MB for the included model. For a larger model, open Models and download or import OpenZero Qwen3 1.7B Q4_K_M (1.1 GB).</p></li>
-          <li><span class="number">03</span><p><strong>Give Zero a task.</strong> Try “Make a packing list for a rainy weekend.” Tap the history icon to find the conversation later.</p></li>
+          <li><span class="number">01</span><p><strong>Install or update.</strong> Open the signed APK in Downloads. If you already have the direct edition, choose Update. Keep your existing app and data in place.</p></li>
+          <li><span class="number">02</span><p><strong>Choose a model.</strong> Use Start offline in the full version or download SmolLM once (167 MB) in the small version. Models also offers OpenZero Qwen3 1.7B (1.1 GB).</p></li>
+          <li><span class="number">03</span><p><strong>Try a search.</strong> Say “Remember that the ferry leaves at noon.” Open Find evidence and type “ferry” to see the saved line.</p></li>
         </ol>
       </section>
       <section id="help">
         <h2>Before you install</h2>
         <details id="play-testing"><summary>Is this on Google Play?</summary><p>Google Play has no public release yet. The signed APK is available to everyone here. The two editions install separately and keep their own data.</p></details>
-        <details><summary>How do I verify the download?</summary><p>Check that the SHA-256 checksum of Agent-Zero-Android-1.6.apk matches this value.</p><code>5b0dbb1b0060b38305ae7ebf310841915fef60274dcb082a805ed569a397ef1b</code></details>
-        <details><summary>What stays on my phone?</summary><p>Local chats, notes and imported knowledge stay on your device. An optional cloud provider receives prompts you send, attached excerpts and recent turns with the same provider and model. Your saved library is excluded.</p><p>Model downloads connect to Hugging Face. You can also submit a reply report or open a link after reviewing it. See the <a href="https://talktoai-reports.seotraining1.workers.dev/privacy">privacy policy</a>.</p></details>
-        <details><summary>How do I move my chats?</summary><p>On Android 8 or newer, open Library and choose Export encrypted backup. Keep the passphrase safe and restore the file in the other installation. Set up your model and any provider keys separately.</p><p>To save a readable copy of one chat, tap its download icon. The resulting Markdown file includes any attached excerpts and is unencrypted.</p></details>
+        <details><summary>Android won’t install the APK. What now?</summary><p>Keep your installed app. <a href="#verify">Check the saved APK</a> and download it again if it fails. Try a different connection or the <a href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.7-android/Agent-Zero-Android-1.7-arm64.apk">GitHub mirror</a>. Use the full APK on x86-64. Both versions require a 64-bit system.</p><p>If a verified copy still fails, keep Android’s protections enabled. Contact <a href="https://talktoai.org/support/">support</a> with your phone model, Android version and the exact error.</p></details>
+        <details><summary>Where are the SHA-256 checksums?</summary><p>Small ARM64 installer</p><code>76554d70fd5a985622b4745b43c9f06865a1da095087eaaa611fb020f670de3c</code><p>Full offline installer</p><code>7741016eb7a2370e74ef21ec4c88360dc22c4349f601b3e6780d69cf8b3da079</code><p><a href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.7-android">GitHub release notes ↗</a></p></details>
+        <details><summary>What stays on my phone?</summary><p>Local chats, notes and imported knowledge stay on your device. An optional cloud provider receives prompts you send, attached excerpts and recent turns with the same provider and model. Your saved library is excluded.</p><p>Model downloads connect to Hugging Face. Optional update checks connect to GitHub for public release details. You can also submit a reply report or open a link after reviewing it. See the <a href="https://talktoai-reports.seotraining1.workers.dev/privacy">privacy policy</a>.</p></details>
+        <details><summary>How do I move my chats?</summary><p>On Android 8 or newer, open Library and choose Export encrypted backup. Keep the passphrase safe and restore the file in the other installation. Set up your model and any provider keys separately.</p><p>To save a readable copy of one chat, tap its download icon. The unencrypted file includes attached excerpts and the answers you chose. Previous reply versions stay out of Markdown exports.</p></details>
       </section>
     </div>
   </main>
@@ -180,3 +205,4 @@
   </div></footer>
 </body>
 </html>
+
