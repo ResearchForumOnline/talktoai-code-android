@@ -1,38 +1,36 @@
 # Agent Zero for Android
 
-<p align="center"><img src="assets/agent-zero-android-banner.svg" alt="Agent Zero for Android: local AI, useful memory, your control" width="100%"></p>
+<p align="center"><img src="assets/agent-zero-android-banner.svg" alt="Agent Zero for Android" width="100%"></p>
 
-**A private Android assistant that starts on your device.** Chat with a local model, keep a personal knowledge library, and review actions before opening a site or Android setting. No TalkToAI account is required.
+**[Download Agent Zero 1.6 for Android](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.6-android/Agent-Zero-Android-1.6.apk)** · [Release notes](https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.6-android) · [Installation help](https://android.talktoai.org/)
 
-<p align="center">
-  <a href="https://github.com/ResearchForumOnline/talktoai-code-android/releases/latest">Latest release</a> ·
-  <a href="https://android.talktoai.org/">Android project</a> ·
-  <a href="https://talktoai-reports.seotraining1.workers.dev/privacy">Privacy</a>
-</p>
+Agent Zero lets you chat, save notes and search files on your phone. The starter model is included. You can use it offline without an account or API key.
 
 ## Get started
 
-1. Download the [signed Agent Zero 1.5 APK](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.5-android/Agent-Zero-Android-1.5.apk).
-2. Install it on a supported 64-bit Android device running Android 7 or newer.
-3. Open **Models** and download or import the 1.1 GB OpenZero Qwen3 1.7B Q4_K_M model. After setup, local chat works offline.
-4. Add useful notes or Markdown files to **Library**. Create passphrase-encrypted backups on Android 8 or newer.
+1. Install the signed APK on a 64-bit Android 7 or newer device (ARM64 or x86-64). It updates the previous direct-download edition in place.
+2. Tap **Start offline**. Leave another 167 MB free for the included SmolLM model.
+3. Try “Remember that the ferry leaves at noon” and search for “ferry” in **Library**. Search also works without a model.
+4. For longer tasks, choose **Models** to download or import OpenZero Qwen3 1.7B Q4_K_M (1.1 GB). You can also import a compatible GGUF model.
 
-## What it does
+## Keep and reuse answers
 
-| Feature | How it works |
-| --- | --- |
-| Local chat | Runs the selected model on your phone; model storage is about 1.1 GB. |
-| Personal memory | Keep notes and Markdown knowledge files in the app library. |
-| Encrypted backups | Protect a backup with a passphrase you choose; keep that passphrase safe. |
-| Reviewed actions | The app asks before opening a website or Android settings page. |
-| Optional cloud chat | Bring your own OpenRouter, OpenAI, or Google Gemini key. The selected provider receives the prompt you send to it. |
+- Search chats by title, message or model. Rename a conversation or request a fresh answer.
+- Copy code from a reply or export one conversation to Markdown. The exported file is readable by anyone who can access it.
+- To move your data between installations, open **Library** on Android 8 or newer and use an encrypted backup. Save your passphrase separately. Models and cloud keys need separate setup.
 
-Cloud chat is optional. If you do not configure a provider, you can use the on-device model after it has been installed.
+## Privacy
 
-## Release
+Local chats and library searches run on the phone. If you enable a cloud provider, it receives the prompts and attached excerpts you send and recent turns from that provider and model. Saved library content stays out of cloud requests. Read the [privacy policy](https://talktoai-reports.seotraining1.workers.dev/privacy).
 
-The latest APK is **Agent Zero 1.5**, published on 29 November 2026. [Release notes](https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.5-android). SHA-256: `ab123b4661a54d14f315a7782305483e101c387b24f252391025b022f80b44c6`.
+## Verify the APK
 
-This repository hosts the signed direct-download release and installation guide. The Google Play Alpha for Agent Zero 1.5 is available to invited testers. [Volunteer and see how to join](https://android.talktoai.org/#play-testing).
+The SHA-256 checksum for `Agent-Zero-Android-1.6.apk` is
 
-For desktop coding and project work, see [TalkToAi Code](https://talktoai.org/talktoai-code/).
+```text
+5b0dbb1b0060b38305ae7ebf310841915fef60274dcb082a805ed569a397ef1b
+```
+
+This repository hosts the public Android download and setup guide. The direct download and Google Play editions use separate app storage.
+
+[TalkToAI support](https://talktoai.org/support/) · [Desktop app](https://talktoai.org/talktoai-code/) · QUANTUMENCRYPTION1 LTD, England and Wales, 17308890
