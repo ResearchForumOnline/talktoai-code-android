@@ -8,8 +8,10 @@
   const compact = quick.dataset;
   const full = byId('offline-apk').dataset;
   const releases = [
-    {size: Number(compact.bytes), hash: compact.hash, label: 'Agent Zero 1.10 for ARM64'},
-    {size: Number(full.bytes), hash: full.hash, label: 'Agent Zero 1.10 with the offline model'},
+    {size: Number(compact.bytes), hash: compact.hash, label: 'Agent Zero 1.11 for ARM64'},
+    {size: Number(full.bytes), hash: full.hash, label: 'Agent Zero 1.11 with the offline model'},
+    {size: 23564426, hash: '5185d8d6bf8c1165175241437e9b3953cd97ab1b230a1675e66e06ffc0b83e66', label: 'Agent Zero 1.10 for ARM64'},
+    {size: 159626860, hash: '71eb1f486e1fe63db86986eef8e23dab4c00c89efd8f5c9919c3ba3823f66bc7', label: 'Agent Zero 1.10 with the offline model'},
     {size: 23562318, hash: 'bf8c356e997c0980a5ba57eb76713fde860313878e32c046fff449090a05cc84', label: 'Agent Zero 1.9 for ARM64'},
     {size: 159624752, hash: 'ece5e991e3baf1d4052876601215be4bae5cf3f4b643c6e79c5fd090fab526cd', label: 'Agent Zero 1.9 with the offline model'},
     {size: 23552164, hash: '19cc530c8e05b4bcbc44c88d4f7e0a77ec1c912b10e05cc933e46033cbf20ae5', label: 'Agent Zero 1.8 for ARM64'},
@@ -88,10 +90,10 @@
       const url = URL.createObjectURL(file);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'Agent-Zero-Android-1.10-arm64.apk';
+      link.download = 'Agent-Zero-Android-1.11-arm64.apk';
       link.textContent = 'Save the verified APK';
       info.dataset.state = 'ok';
-      info.textContent = 'Verified Agent Zero 1.10 for ARM64 (' + mb(file.size) + '). If the download did not start, ';
+      info.textContent = 'Verified Agent Zero 1.11 for ARM64 (' + mb(file.size) + '). If the download did not start, ';
       info.append(link, '.');
       const expired = setTimeout(() => {
         releaseLink();
@@ -134,7 +136,7 @@
       const candidates = releases.filter(entry => entry.size === file.size);
       if (!candidates.length) {
         report.dataset.state = 'error';
-        report.textContent = 'Unexpected file size. Choose a complete APK from versions 1.6 through 1.10. Download it again if the file is incomplete.';
+        report.textContent = 'Unexpected file size. Choose a complete APK from versions 1.6 through 1.11. Download it again if the file is incomplete.';
         return;
       }
       report.textContent = 'Checking ' + file.name + ' on this device…';
@@ -143,7 +145,7 @@
       report.dataset.state = ref ? 'ok' : 'error';
       const current = ref === releases[0] || ref === releases[1];
       report.textContent = ref ? 'Verified. This file matches ' + ref.label + ' (' + mb(file.size) + ').' +
-        (current ? '' : ' This is an older release. Download 1.10 above for the current version.') :
+        (current ? '' : ' This is an older release. Download 1.11 above for the current version.') :
         'This file differs from the signed release. Do not install it. Keep the app already on your phone and download a fresh copy.';
     } catch (_) {
       report.dataset.state = 'error';

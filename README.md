@@ -2,24 +2,24 @@
 
 <p align="center"><img src="assets/agent-zero-android-banner.svg" alt="Agent Zero for Android" width="100%"></p>
 
-**[Get Agent Zero 1.10](https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.10-android)** · [Setup guide](https://android.talktoai.org/#setup) · [SHA-256 checksums](#sha-256)
+**[Get Agent Zero 1.11](https://github.com/ResearchForumOnline/talktoai-code-android/releases/tag/v1.11-android)** · [Setup guide](https://android.talktoai.org/#setup) · [SHA-256 checksums](#sha-256)
 
 Chat offline, compare two answers and find the exact lines in your notes that support a claim. Start without an account or API key.
 
-## New in 1.10
+## New in 1.11
 
-Agent Zero now catches a local model repeating a short greeting at the start of an answer. If the model says “I’m Agent Zero.” four times, you see the first copy and a notice. Three short greetings alone do not trigger this check.
+Agent Zero keeps complete recent messages together when a local chat gets long. The **Models** screen warns when a larger model may exceed the phone’s available memory. You can still choose the model.
 
-The [ZMath Code](https://github.com/ResearchForumOnline/ZMath-Code) check runs on your phone. It still lets you ask for repetition and skips code examples and cloud replies. The direct edition also uses ZMath to compare version numbers when you check for updates.
+OpenZero now uses [ZMath Code](https://github.com/ResearchForumOnline/ZMath-Code) on the phone to plan the reply and select the next token. At zero temperature it selects the first highest-scoring token. With sampling enabled it weighs a short list of alternatives. The included starter still runs with LiteRT.
 
 ## Install on Android 7 or later
 
 | Installer | Devices | Offline model |
 | --- | --- | --- |
-| [Small APK · 23.6 MB](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.10-android/Agent-Zero-Android-1.10-arm64.apk) | ARM64 phones | Download SmolLM separately when you choose it. The 167 MB download can resume. |
-| [Full APK · 159.6 MB](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.10-android/Agent-Zero-Android-1.10.apk) | ARM64 and x86-64 | SmolLM included. Leave an extra 167 MB free for setup. |
+| [Small APK · 23.6 MB](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.11-android/Agent-Zero-Android-1.11-arm64.apk) | ARM64 phones | Download SmolLM separately when you choose it. The 167 MB download can resume. |
+| [Full APK · 159.6 MB](https://github.com/ResearchForumOnline/talktoai-code-android/releases/download/v1.11-android/Agent-Zero-Android-1.11.apk) | ARM64 and x86-64 | SmolLM included. Leave an extra 167 MB free for setup. |
 
-Already installed from this site or GitHub? Open the 1.10 APK and choose **Update**. Keep the existing installation. If Android cannot install the package, [check your saved APK on this device](https://android.talktoai.org/#verify) or compare the file with the [checksums below](#sha-256).
+Already installed from this site or GitHub? Open the 1.11 APK and choose **Update**. Keep the existing installation. If Android cannot install the package, [check your saved APK on this device](https://android.talktoai.org/#verify) or compare the file with the [checksums below](#sha-256).
 
 ## Try it
 
@@ -41,8 +41,8 @@ Local chat and library search run on the phone. Update checks contact GitHub wit
 ## SHA-256
 
 ```text
-5185d8d6bf8c1165175241437e9b3953cd97ab1b230a1675e66e06ffc0b83e66  Agent-Zero-Android-1.10-arm64.apk
-71eb1f486e1fe63db86986eef8e23dab4c00c89efd8f5c9919c3ba3823f66bc7  Agent-Zero-Android-1.10.apk
+7762563cb20260f73f210b438e5be4740a7f2c7f32ce5ff4e55d20dc57e5fda8  Agent-Zero-Android-1.11-arm64.apk
+0353bc581099e9d205612b7f5ad98c6ebb103300bc1480eef16503ebe2bc1d1a  Agent-Zero-Android-1.11.apk
 ```
 
 [TalkToAI support](https://talktoai.org/support/) · [Desktop app](https://talktoai.org/talktoai-code/) · QUANTUMENCRYPTION1 LTD, England and Wales, 17308890
