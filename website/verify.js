@@ -8,8 +8,10 @@
   const compact = quick.dataset;
   const full = byId('offline-apk').dataset;
   const releases = [
-    {size: Number(compact.bytes), hash: compact.hash, label: 'Agent Zero 1.7 for ARM64'},
-    {size: Number(full.bytes), hash: full.hash, label: 'Agent Zero 1.7 with the offline model'},
+    {size: Number(compact.bytes), hash: compact.hash, label: 'Agent Zero 1.8 for ARM64'},
+    {size: Number(full.bytes), hash: full.hash, label: 'Agent Zero 1.8 with the offline model'},
+    {size: 23548712, hash: '76554d70fd5a985622b4745b43c9f06865a1da095087eaaa611fb020f670de3c', label: 'Agent Zero 1.7 for ARM64'},
+    {size: 159611142, hash: '7741016eb7a2370e74ef21ec4c88360dc22c4349f601b3e6780d69cf8b3da079', label: 'Agent Zero 1.7 with the offline model'},
     {size: 203299374, hash: '5b0dbb1b0060b38305ae7ebf310841915fef60274dcb082a805ed569a397ef1b', label: 'Agent Zero 1.6'}
   ];
   if (!window.crypto || !window.crypto.subtle || !window.fetch || !window.Blob || !Blob.prototype.arrayBuffer) {
@@ -47,7 +49,7 @@
       const url = URL.createObjectURL(file);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'Agent-Zero-Android-1.7-arm64.apk';
+      link.download = 'Agent-Zero-Android-1.8-arm64.apk';
       link.textContent = 'Save the verified APK';
       info.textContent = 'Verified before saving. Open the APK in Downloads. ';
       info.appendChild(link);
@@ -76,16 +78,17 @@
     picker.disabled = true;
     report.dataset.state = '';
     try {
-      const ref = releases.find(entry => entry.size === file.size);
-      if (!ref) {
+      const candidates = releases.filter(entry => entry.size === file.size);
+      if (!candidates.length) {
         report.dataset.state = 'error';
-        report.textContent = 'Unexpected file size. Choose the complete 1.6 or 1.7 APK. Download it again if the file is incomplete.';
+        report.textContent = 'Unexpected file size. Choose the complete 1.6, 1.7 or 1.8 APK. Download it again if the file is incomplete.';
         return;
       }
       report.textContent = 'Checking ' + file.name + ' on this device…';
-      const correct = await digest(await file.arrayBuffer()) === ref.hash;
-      report.dataset.state = correct ? 'ok' : 'error';
-      report.textContent = correct ? 'Verified. This file matches ' + ref.label + '.' :
+      const hash = await digest(await file.arrayBuffer());
+      const ref = candidates.find(entry => entry.hash === hash);
+      report.dataset.state = ref ? 'ok' : 'error';
+      report.textContent = ref ? 'Verified. This file matches ' + ref.label + '.' :
         'This file differs from the signed release. Do not install it. Keep the app already on your phone and download a fresh copy.';
     } catch (_) {
       report.dataset.state = 'error';
