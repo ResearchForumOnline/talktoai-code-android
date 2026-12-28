@@ -8,8 +8,10 @@
   const compact = quick.dataset;
   const full = byId('offline-apk').dataset;
   const releases = [
-    {size: Number(compact.bytes), hash: compact.hash, label: 'Agent Zero 1.8 for ARM64'},
-    {size: Number(full.bytes), hash: full.hash, label: 'Agent Zero 1.8 with the offline model'},
+    {size: Number(compact.bytes), hash: compact.hash, label: 'Agent Zero 1.9 for ARM64'},
+    {size: Number(full.bytes), hash: full.hash, label: 'Agent Zero 1.9 with the offline model'},
+    {size: 23552164, hash: '19cc530c8e05b4bcbc44c88d4f7e0a77ec1c912b10e05cc933e46033cbf20ae5', label: 'Agent Zero 1.8 for ARM64'},
+    {size: 159614594, hash: 'd2cfcd1f09c5f526f0b691c28fc6bd9604dac768c47a892fd551841ba790ffbf', label: 'Agent Zero 1.8 with the offline model'},
     {size: 23548712, hash: '76554d70fd5a985622b4745b43c9f06865a1da095087eaaa611fb020f670de3c', label: 'Agent Zero 1.7 for ARM64'},
     {size: 159611142, hash: '7741016eb7a2370e74ef21ec4c88360dc22c4349f601b3e6780d69cf8b3da079', label: 'Agent Zero 1.7 with the offline model'},
     {size: 203299374, hash: '5b0dbb1b0060b38305ae7ebf310841915fef60274dcb082a805ed569a397ef1b', label: 'Agent Zero 1.6'}
@@ -21,55 +23,104 @@
   }
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
+  const tools = byId('transfer');
+  const progress = byId('download-progress');
+  const stop = byId('cancel-download');
   let downloading = false;
+  let releaseLink = null;
+  const mb = size => (size / 1000000).toFixed(1) + ' MB';
+
+  async function readApk(signal) {
+    const expected = Number(compact.bytes);
+    const response = await fetch('/' + compact.parts, {cache: 'no-store', credentials: 'omit', signal});
+    if (!response.ok) throw new Error('Download failed');
+    if (!response.body || !response.body.getReader) return response.blob();
+    const reader = response.body.getReader();
+    const chunks = [];
+    let received = 0;
+    let reported = 0;
+    progress.max = expected;
+    progress.value = 0;
+    while (true) {
+      const next = await reader.read();
+      if (next.done) break;
+      received += next.value.byteLength;
+      if (received > expected) {
+        await reader.cancel();
+        throw new Error('Wrong length');
+      }
+      chunks.push(next.value);
+      progress.value = received;
+      // Keep screen reader announcements useful on both fast and slow networks.
+      if (received - reported >= 4000000) {
+        info.textContent = 'Downloaded ' + mb(received) + ' of ' + mb(expected) + '…';
+        reported = received;
+      }
+    }
+    return new Blob(chunks, {type: 'application/vnd.android.package-archive'});
+  }
+
   quick.addEventListener('click', async e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !window.AbortController) return;
     e.preventDefault();
     if (downloading) return;
     downloading = true;
+    if (releaseLink) releaseLink();
+    const cancel = new AbortController();
+    let stopped = false;
+    const timeout = setTimeout(() => cancel.abort(), 180000);
+    stop.onclick = () => {
+      stopped = true;
+      cancel.abort();
+    };
+    progress.removeAttribute('value');
+    tools.hidden = false;
     quick.setAttribute('aria-busy', 'true');
     info.dataset.state = '';
     info.textContent = 'Downloading the signed APK…';
-    let files = [];
-    const cancel = new AbortController();
-    const timeout = setTimeout(() => cancel.abort(), 180000);
     try {
-      const parts = compact.parts.split(',');
-      for (const [index, name] of parts.entries()) {
-        const response = await fetch('/' + name, {cache: 'no-store', credentials: 'omit', signal: cancel.signal});
-        if (!response.ok) throw new Error('Download failed');
-        const part = await response.blob();
-        if (!part.size || part.size > Number(compact.bytes)) throw new Error('Wrong length');
-        files.push(part);
-        if (parts.length > 1) info.textContent = 'Downloaded ' + (index + 1) + ' of ' + parts.length + ' parts…';
-      }
-      const file = new Blob(files, {type: 'application/vnd.android.package-archive'});
+      const file = await readApk(cancel.signal);
       info.textContent = 'Checking the complete file…';
       if (file.size !== Number(compact.bytes) || await digest(await file.arrayBuffer()) !== compact.hash) throw new Error('Wrong checksum');
+      if (cancel.signal.aborted) throw new Error('Cancelled');
       const url = URL.createObjectURL(file);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'Agent-Zero-Android-1.8-arm64.apk';
+      link.download = 'Agent-Zero-Android-1.9-arm64.apk';
       link.textContent = 'Save the verified APK';
-      info.textContent = 'Verified before saving. Open the APK in Downloads. ';
-      info.appendChild(link);
-      link.click();
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-        if (link.isConnected) link.remove();
+      info.dataset.state = 'ok';
+      info.textContent = 'Verified Agent Zero 1.9 for ARM64 (' + mb(file.size) + '). If the download did not start, ';
+      info.append(link, '.');
+      const expired = setTimeout(() => {
+        releaseLink();
+        info.textContent = 'If needed, select Download APK to verify a fresh copy.';
+        info.dataset.state = '';
       }, 180000);
+      releaseLink = () => {
+        clearTimeout(expired);
+        URL.revokeObjectURL(url);
+        link.remove();
+        releaseLink = null;
+      };
+      link.click();
     } catch (_) {
+      if (stopped) {
+        info.textContent = 'Download cancelled. No APK was saved.';
+        return;
+      }
       info.dataset.state = 'error';
-      info.replaceChildren('Could not verify this download. No APK was saved. Try again or use the ');
+      info.replaceChildren(cancel.signal.aborted ? 'The download timed out. ' : 'Could not verify this download. ');
       const fallback = document.createElement('a');
       fallback.href = quick.href;
       fallback.textContent = 'GitHub mirror';
-      info.append(fallback, ' and check your saved file below.');
+      info.append('No APK was saved. Try again or use the ', fallback, ' and check your saved file below.');
     } finally {
-      files = [];
       clearTimeout(timeout);
       downloading = false;
       quick.removeAttribute('aria-busy');
+      if (document.activeElement === stop) quick.focus({preventScroll: true});
+      stop.onclick = null;
+      tools.hidden = true;
     }
   });
   picker.addEventListener('change', async () => {
@@ -81,14 +132,16 @@
       const candidates = releases.filter(entry => entry.size === file.size);
       if (!candidates.length) {
         report.dataset.state = 'error';
-        report.textContent = 'Unexpected file size. Choose the complete 1.6, 1.7 or 1.8 APK. Download it again if the file is incomplete.';
+        report.textContent = 'Unexpected file size. Choose a complete APK from versions 1.6 through 1.9. Download it again if the file is incomplete.';
         return;
       }
       report.textContent = 'Checking ' + file.name + ' on this device…';
       const hash = await digest(await file.arrayBuffer());
       const ref = candidates.find(entry => entry.hash === hash);
       report.dataset.state = ref ? 'ok' : 'error';
-      report.textContent = ref ? 'Verified. This file matches ' + ref.label + '.' :
+      const current = ref === releases[0] || ref === releases[1];
+      report.textContent = ref ? 'Verified. This file matches ' + ref.label + ' (' + mb(file.size) + ').' +
+        (current ? '' : ' This is an older release. Download 1.9 above for the current version.') :
         'This file differs from the signed release. Do not install it. Keep the app already on your phone and download a fresh copy.';
     } catch (_) {
       report.dataset.state = 'error';
